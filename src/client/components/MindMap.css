@@ -1,0 +1,207 @@
+.react-flow__node-research {
+  width: 210px;
+  overflow: visible;
+  border-radius: 7px;
+  padding: 0 !important;
+  font-size: 12px;
+  box-shadow: 0 2px 5px rgb(15 23 42 / 8%);
+}
+
+.react-flow__node-research.map-node-standard {
+  border: 1px solid #94a3b8;
+  background: #fff;
+  color: #1e293b;
+}
+
+.react-flow__node-research.map-node-root {
+  border: 1px solid #1e293b;
+  background: #334155;
+  color: #fff;
+}
+
+.react-flow__node-research.selected {
+  box-shadow: 0 0 0 3px #cbd5e1;
+}
+
+.research-node-content {
+  display: flex;
+  min-height: 64px;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 13px;
+}
+
+.research-node-type {
+  align-self: flex-start;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 1px 6px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  opacity: .68;
+  text-transform: uppercase;
+}
+
+.research-node-title {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.research-node-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 10px;
+  line-height: 1.4;
+  opacity: .78;
+}
+
+.research-node-content .react-flow__handle {
+  width: 8px;
+  height: 8px;
+  border: 2px solid #fff;
+  background: #334155;
+}
+
+.map-node-root .research-node-content .react-flow__handle {
+  background: #0f172a;
+}
+
+.mindmap-options-label {
+  color: #94a3b8;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.manual-map-button,
+.import-map-button,
+.json-format-button {
+  border-color: #94a3b8 !important;
+  font-weight: 650;
+}
+
+.import-map-button span {
+  white-space: nowrap;
+}
+
+.json-format-modal > header {
+  height: auto;
+  min-height: 66px;
+  gap: 18px;
+  padding-block: 12px;
+}
+
+.json-format-modal > header > div {
+  min-width: 0;
+}
+
+.json-format-modal > header h2 {
+  margin: 0;
+}
+
+.json-format-modal > header p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.json-format-body {
+  padding: 20px;
+}
+
+.json-format-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 15px;
+}
+
+.json-format-summary p {
+  max-width: 650px;
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.json-format-modal code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.json-format-modal pre {
+  max-height: 340px;
+  overflow: auto;
+  margin: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #f8fafc;
+  padding: 15px;
+  color: #1e293b;
+  font-size: 11px;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.json-format-rules {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.json-format-rules > div {
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 11px;
+}
+
+.json-format-rules strong {
+  color: #334155;
+  font-size: 12px;
+}
+
+.json-format-rules p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.json-format-rules code,
+.json-format-summary code {
+  border-radius: 3px;
+  background: #e2e8f0;
+  padding: 1px 4px;
+  color: #334155;
+}
+
+@media (max-width: 760px) {
+  .toolbar-actions .manual-map-button {
+    font-size: 11px;
+  }
+
+  .toolbar-actions .json-format-button {
+    font-size: 11px;
+  }
+
+  .json-format-summary {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .json-format-rules {
+    grid-template-columns: 1fr;
+  }
+
+  .mindmap-options-label {
+    display: none;
+  }
+}

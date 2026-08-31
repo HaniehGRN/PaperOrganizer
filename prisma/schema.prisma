@@ -1,0 +1,172 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ResearchField {
+  id String @id @default(cuid())
+  name String
+  description String?
+  parentId String?
+  displayOrder Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  parent ResearchField? @relation("FieldTree", fields: [parentId], references: [id], onDelete: Restrict)
+  children ResearchField[] @relation("FieldTree")
+  articles ArticleField[]
+  @@unique([parentId, name])
+  @@index([parentId, displayOrder])
+  @@index([name])
+}
+
+model Article {
+  id String @id @default(cuid())
+  title String
+  shortTitle String?
+  publicationDate DateTime?
+  publicationDateText String?
+  publicationYear Int?
+  venue String?
+  recordType String?
+  doi String? @unique
+  externalUrl String?
+  localPdfPath String?
+  abstract String?
+  personalSummary String?
+  readingStatus String @default("UNREAD")
+  priority Int @default(0)
+  generalNotes String?
+  scope String?
+  keyClaims String?
+  limitations String?
+  futureWork String?
+  interestingToMe String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  fields ArticleField[]
+  authors ArticleAuthor[]
+  keywords ArticleKeyword[]
+  nodes MindMapNode[]
+  edges MindMapEdge[]
+  comments Comment[]
+  customFields ArticleCustomField[]
+  @@index([title])
+  @@index([publicationYear])
+  @@index([readingStatus])
+  @@index([updatedAt])
+}
+
+model ArticleCustomField {
+  id String @id @default(cuid())
+  articleId String
+  name String
+  content String?
+  displayOrder Int @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  @@unique([articleId, name])
+  @@unique([articleId, displayOrder])
+  @@index([articleId, displayOrder])
+}
+
+model ArticleField {
+  articleId String
+  fieldId String
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  field ResearchField @relation(fields: [fieldId], references: [id], onDelete: Restrict)
+  @@id([articleId, fieldId])
+  @@index([fieldId])
+}
+
+model Author {
+  id String @id @default(cuid())
+  name String @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  articles ArticleAuthor[]
+  @@index([name])
+}
+
+model ArticleAuthor {
+  articleId String
+  authorId String
+  displayOrder Int @default(0)
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  author Author @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  @@id([articleId, authorId])
+  @@unique([articleId, displayOrder])
+  @@index([authorId])
+}
+
+model Keyword {
+  id String @id @default(cuid())
+  name String @unique
+  createdAt DateTime @default(now())
+  articles ArticleKeyword[]
+  @@index([name])
+}
+
+model ArticleKeyword {
+  articleId String
+  keywordId String
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  keyword Keyword @relation(fields: [keywordId], references: [id], onDelete: Restrict)
+  @@id([articleId, keywordId])
+  @@index([keywordId])
+}
+
+model MindMapNode {
+  id String @id
+  articleId String
+  nodeType String @default("KEY_IDEA")
+  title String
+  content String?
+  positionX Float
+  positionY Float
+  styleVariant String @default("STANDARD")
+  width Float?
+  height Float?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  sourceEdges MindMapEdge[] @relation("EdgeSource")
+  targetEdges MindMapEdge[] @relation("EdgeTarget")
+  comments Comment[]
+  @@index([articleId])
+}
+
+model MindMapEdge {
+  id String @id
+  articleId String
+  sourceNodeId String
+  targetNodeId String
+  edgeType String @default("SMOOTHSTEP")
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  source MindMapNode @relation("EdgeSource", fields: [sourceNodeId], references: [id], onDelete: Cascade)
+  target MindMapNode @relation("EdgeTarget", fields: [targetNodeId], references: [id], onDelete: Cascade)
+  @@index([articleId])
+  @@index([sourceNodeId])
+  @@index([targetNodeId])
+}
+
+model Comment {
+  id String @id @default(cuid())
+  articleId String
+  parentId String?
+  nodeId String?
+  body String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  parent Comment? @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies Comment[] @relation("CommentReplies")
+  node MindMapNode? @relation(fields: [nodeId], references: [id], onDelete: SetNull)
+  @@index([articleId, createdAt])
+  @@index([parentId])
+  @@index([nodeId])
+}
