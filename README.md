@@ -9,7 +9,8 @@ Paper Organizer is a production-oriented, local-first research library for manag
 - Root-category overview and URL-backed category workspace with direct subcategories on the left and directly assigned papers on the right
 - Compact navigation menu with dedicated All Papers, Search, and Backup & Restore routes
 - Stable paper routes at `/articles/:id`
-- React Flow mind maps with nodes, connections, drag positioning, zoom/pan, fit view, selection, full screen, undo/redo, auto-layout, debounced persistence, retry state, and JSON import/export
+- React Flow mind maps with optional node fields, custom reusable types, sanitized rich text, full auto-sized content, connections, drag positioning, zoom/pan, undo/redo, and JSON import/export
+- Preview-first article JSON import with field selection, conflict controls, unknown-field mapping, and matching article JSON export
 - Threaded comments with editing, deletion, search, one-level replies, and optional node links
 - Grouped, bookmarkable search across categories, paper metadata, structured sections, custom fields, authors, keywords, and comments
 - Accessible collapsible Abstract, Scope, Key Claims, Limitations, Future Work, Interesting to Me, and Mind Map sections
@@ -24,7 +25,7 @@ The backend is organized into routes, services, database access, schemas, and ce
 
 ## Migration and backward compatibility
 
-The migrations are additive and preserve every existing record. The legacy `shortTitle`, `venue`, `publicationYear`, and `personalSummary` columns remain in SQLite as deprecated compatibility data but are removed from normal article API and UI contracts. Existing venue values are copied into `recordType`. A known `publicationDate` remains the exact Date; `publicationDateText` supports human-readable values such as `May 2025`. Records with only a legacy year display that year explicitly without inventing a month or day. New structured sections default to empty, and the normalized `ArticleCustomField` table is added without modifying existing relationships, comments, or mind maps.
+The migrations preserve every existing record. The legacy `shortTitle` and `venue` columns remain as compatibility data, while existing `personalSummary` storage is exposed through the canonical `summary` field. Existing venue values are copied into `recordType`. A known `publicationDate` remains the exact Date; `publicationDateText` supports human-readable values such as `May 2025`. Records with only a legacy year display that year explicitly without inventing a month or day. Mind-map node title and type columns are nullable, and old plain-text node content is converted safely when rendered.
 
 ## Prerequisites
 
@@ -112,9 +113,17 @@ In a paper's **Mind map** section, choose **JSON format** to view this specifica
 }
 ```
 
-Each node needs a unique string `id` and a non-empty `title`. Positions are finite numbers. Valid `nodeType` values are `MAIN_TOPIC`, `KEY_IDEA`, `METHOD`, `FINDING`, `CONCLUSION`, `LIMITATION`, and `QUESTION`. Valid `styleVariant` values are `ROOT` and `STANDARD`. Each edge must refer to two nodes included in the file; valid `edgeType` values are `SMOOTHSTEP`, `STRAIGHT`, and `BEZIER`. `content`, `width`, and `height` are optional. Files may contain up to 500 nodes and 1,000 edges.
+Each node needs a unique string `id`; positions are finite numbers. `title`, `nodeType`, and `content` are optional and may be empty or `null`. Type can be one of `MAIN_TOPIC`, `KEY_IDEA`, `METHOD`, `FINDING`, `CONCLUSION`, `LIMITATION`, and `QUESTION`, or any custom text value. Content accepts sanitized HTML containing paragraphs, bold text, line breaks, and nested bullet lists. Plain text remains supported. Valid `styleVariant` values are `ROOT` and `STANDARD`. Each edge must refer to two nodes included in the file; valid `edgeType` values are `SMOOTHSTEP`, `STRAIGHT`, and `BEZIER`. Files may contain up to 500 nodes and 1,000 edges.
 
 Standard React Flow JSON is also accepted. Use node `position: { "x": 0, "y": 0 }` and `data: { "title": "...", "content": "...", "nodeType": "...", "styleVariant": "..." }`; use edge `source` and `target` fields. Missing positions receive an automatic grid position. The import is validated before the current map is replaced.
+
+## Article JSON import and export
+
+On a paper page, choose **Import Article from JSON** to select a local `.json` file (maximum 1 MB) or paste JSON. Nothing is written until parsing, preview, field selection, conflict choices, and explicit confirmation are complete. Scalar fields can be kept or replaced; authors, keywords, and categories can be kept, replaced, or merged without case-insensitive duplicates; custom fields can be merged by name. Unknown fields are shown and can be ignored or named and imported as custom fields. Invalid fields are skipped with an explanation. The final update uses one database transaction.
+
+Choose **Export Article as JSON** for the canonical version 1 format. The exported file can be imported back into Paper Organizer. See [the complete example](docs/article-import-example.json). Canonical article keys are `title`, `authors`, `recordType`, `date`, `publicationDate`, `doi`, `url`, `abstract`, `summary`, `keywords`, `categories`, `readingStatus`, `priority`, `notes`, `scope`, `keyClaims`, `limitations`, `futureWork`, `interestingToMe`, and `customFields`. Matching is case-insensitive and ignores spaces, hyphens, and underscores, so aliases such as `future_work`, `Future Work`, and `futureWorks` are accepted.
+
+Dates accept `YYYY-MM-DD` or a legacy year-only `YYYY`; a year-only import remains year-only. Authors may be strings or objects containing `name`. Categories may be IDs or unambiguous names. Missing keys never clear data. Selected `null`, empty strings, and empty arrays are displayed as explicit clears before confirmation. Files remain local and are never sent to an external service.
 
 ## Backup and restore
 

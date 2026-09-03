@@ -21,4 +21,22 @@ describe('mind-map JSON import',()=>{
  it('rejects connections to missing nodes before changing the canvas',()=>{
   expect(()=>normalizeMindMapJson({nodes:[{id:'one',title:'Only node',positionX:0,positionY:0}],edges:[{source:'one',target:'missing'}]})).toThrow('Every connection must reference nodes included in the file.');
  });
+
+ it('preserves supported semantic colors and rejects unknown color tokens',()=>{
+  expect(normalizeMindMapJson({nodes:[{id:'one',positionX:0,positionY:0,colorToken:'muted-blue'}],edges:[]}).nodes[0]?.colorToken).toBe('muted-blue');
+  expect(()=>normalizeMindMapJson({nodes:[{id:'one',positionX:0,positionY:0,colorToken:'neon-purple'}],edges:[]})).toThrow();
+ });
+
+ it('accepts title-only, content-only, type-only, and completely empty nodes without persisting placeholders',()=>{
+  const map=normalizeMindMapJson({nodes:[
+   {id:'title',title:'Title only',positionX:0,positionY:0},
+   {id:'content',content:'Content only',positionX:0,positionY:100},
+   {id:'type',nodeType:'Custom insight',positionX:0,positionY:200},
+   {id:'empty',title:'  ',nodeType:null,content:'',positionX:0,positionY:300},
+  ],edges:[]});
+  expect(map.nodes[1]).toMatchObject({title:null,nodeType:null,content:'Content only'});
+  expect(map.nodes[2]?.nodeType).toBe('Custom insight');
+  expect(map.nodes[3]).toMatchObject({title:null,nodeType:null,content:null});
+  expect(JSON.stringify(map)).not.toMatch(/Untitled|No type|No content/);
+ });
 });

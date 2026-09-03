@@ -2,8 +2,10 @@ import { BookOpen, Plus } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import type { Article } from '../types';
 
-export function PaperCards({articles,loading,emptyTitle='No papers exist',emptyText='Add a paper to begin building your library.',onAdd,compact=false}:{articles:Article[];loading:boolean;emptyTitle?:string;emptyText?:string;onAdd:()=>void;compact?:boolean}){
+export function PaperSummary({article}:{article:Pick<Article,'id'|'title'|'readingStatus'>}){return <Link className="paper-summary-row" to={`/articles/${article.id}`}><strong>{article.title}</strong><span className={`status ${article.readingStatus.toLowerCase()}`}>{article.readingStatus.toLowerCase()}</span></Link>}
+
+export function PaperCards({articles,loading,emptyTitle='No papers exist',emptyText='Add a paper to begin building your library.',onAdd}:{articles:Article[];loading:boolean;emptyTitle?:string;emptyText?:string;onAdd:()=>void;compact?:boolean}){
  if(loading)return <div className="paper-grid">{[1,2,3].map(number=><div className="paper-card skeleton" key={number}/>)}</div>;
  if(!articles.length)return <div className="empty-state"><BookOpen size={34}/><h2>{emptyTitle}</h2><p>{emptyText}</p><button className="button primary" onClick={onAdd}><Plus size={16}/> Add Paper</button></div>;
- return <div className={`paper-grid ${compact?'paper-grid-compact':''}`}>{articles.map(article=><article className={`paper-card ${compact?'paper-card-compact':''}`} key={article.id}><div className="card-top"><span className={`status ${article.readingStatus.toLowerCase()}`}>{article.readingStatus.toLowerCase()}</span>{!compact&&article.priority>0&&<span className="priority">Priority {article.priority}</span>}</div><h2><Link to={`/articles/${article.id}`}>{article.title}</Link></h2><p className="authors">{article.authors.map(author=>author.author.name).join(', ')||'No authors added'}</p>{!compact&&<><p className="summary">{article.abstract||'No abstract yet.'}</p><div className="tags">{article.keywords.slice(0,3).map(keyword=><span key={keyword.keyword.id}>{keyword.keyword.name}</span>)}</div><footer><span>{article.publicationDateText||article.publicationDate&&new Date(article.publicationDate).toLocaleDateString()||article.publicationYear||'Date unknown'}{article.recordType?` · ${article.recordType}`:''}</span><span>{article._count.comments} comments</span></footer></>}</article>)}</div>;
+ return <div className="paper-summary-list">{articles.map(article=><PaperSummary key={article.id} article={article}/>)}</div>;
 }

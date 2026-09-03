@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "article": {
+    "title": "Example Paper",
+    "authors": [{ "name": "Jane Smith" }, { "name": "John Doe" }],
+    "recordType": "Journal Article",
+    "date": "2026-08-15",
+    "publicationDate": "August 2026",
+    "doi": "10.0000/example",
+    "url": "https://example.com/paper",
+    "abstract": "The paper abstract.",
+    "summary": "A personal summary.",
+    "keywords": ["Machine Learning", "Knowledge Graphs"],
+    "categories": ["Artificial Intelligence", "Knowledge Management"],
+    "readingStatus": "Reading",
+    "priority": 4,
+    "notes": "General notes.",
+    "scope": "The scope of the study.",
+    "keyClaims": "The main claims.",
+    "limitations": "The reported limitations.",
+    "futureWork": "Suggested future research.",
+    "interestingToMe": "Why this paper is personally relevant.",
+    "customFields": [
+      { "name": "Dataset", "content": "Example Dataset" },
+      { "name": "Replication Notes", "content": "Notes about reproducing the study." }
+    ]
+  }
+}

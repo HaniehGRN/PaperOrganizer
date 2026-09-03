@@ -123,12 +123,13 @@ model ArticleKeyword {
 model MindMapNode {
   id String @id
   articleId String
-  nodeType String @default("KEY_IDEA")
-  title String
+  nodeType String?
+  title String?
   content String?
   positionX Float
   positionY Float
   styleVariant String @default("STANDARD")
+  colorToken String @default("default")
   width Float?
   height Float?
   createdAt DateTime @default(now())

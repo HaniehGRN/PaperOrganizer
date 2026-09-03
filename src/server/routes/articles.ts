@@ -5,9 +5,10 @@ import { prisma } from '../db.js';
 import { AppError } from '../errors.js';
 import { articleInput, commentInput, edgeInput, idSchema, mapInput, nodeInput } from '../../shared/schemas.js';
 import { articleInclude, createArticle, updateArticle } from '../services/articles.js';
+import { sanitizeRichText } from '../richText.js';
 
 export const articlesRouter = Router();
-const publicArticle=(article:any)=>{const {shortTitle,venue,personalSummary,...publicData}=article;void shortTitle;void venue;void personalSummary;return publicData};
+const publicArticle=(article:any)=>{const {shortTitle,venue,personalSummary,...publicData}=article;void shortTitle;void venue;return {...publicData,summary:personalSummary??null}};
 articlesRouter.get('/', asyncRoute(async (req, res) => {
   const q = z.object({ fieldId: idSchema.optional(), author: z.string().max(200).optional(), keyword: z.string().max(100).optional(), date: z.string().regex(/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/).optional(), year: z.coerce.number().int().optional(), status: z.enum(['UNREAD','READING','READ']).optional(), priority: z.coerce.number().int().min(0).max(5).optional(), sort: z.enum(['title','publicationDate','createdAt','updatedAt']).default('updatedAt'), direction: z.enum(['asc','desc']).default('desc') }).parse(req.query);
   const requestedYear=q.date?.length===4?Number(q.date):q.year;
@@ -46,7 +47,7 @@ articlesRouter.put('/:id/mind-map', asyncRoute(async (req, res) => {
   await prisma.$transaction(async (tx) => {
     await tx.comment.updateMany({ where: { articleId, nodeId: { notIn: [...ids] } }, data: { nodeId: null } });
     await tx.mindMapEdge.deleteMany({ where: { articleId } }); await tx.mindMapNode.deleteMany({ where: { articleId } });
-    for (const node of input.nodes) await tx.mindMapNode.create({ data: { articleId, ...nodeInput.parse(node) } });
+    for (const node of input.nodes) { const parsed=nodeInput.parse(node); await tx.mindMapNode.create({ data: { articleId, ...parsed, content:sanitizeRichText(parsed.content) } }); }
     for (const edge of input.edges) await tx.mindMapEdge.create({ data: { articleId, ...edgeInput.parse(edge) } });
   });
   res.json({ success: true, data: input });

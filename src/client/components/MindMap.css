@@ -1,5 +1,6 @@
 .react-flow__node-research {
-  width: 210px;
+  width: 240px;
+  max-width: 320px;
   overflow: visible;
   border-radius: 7px;
   padding: 0 !important;
@@ -25,10 +26,22 @@
 
 .research-node-content {
   display: flex;
-  min-height: 64px;
+  min-height: 44px;
   flex-direction: column;
   gap: 5px;
   padding: 11px 13px;
+}
+
+.research-node-content.empty {
+  justify-content: center;
+  border: 1px dashed transparent;
+}
+
+.empty-node-hint {
+  color: currentColor;
+  font-size: 10px;
+  font-style: italic;
+  opacity: .48;
 }
 
 .research-node-type {
@@ -50,17 +63,53 @@
 }
 
 .research-node-description {
-  display: -webkit-box;
-  overflow: hidden;
   margin: 0;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
   overflow-wrap: anywhere;
-  white-space: pre-wrap;
+  word-break: break-word;
   font-size: 10px;
   line-height: 1.4;
   opacity: .78;
 }
+
+.research-node-description p { margin: 0 0 5px; }
+.research-node-description p:last-child { margin-bottom: 0; }
+.research-node-description ul { margin: 3px 0; padding-left: 17px; }
+.research-node-description li { margin: 2px 0; }
+
+.optional-label { color: #94a3b8; font-size: 10px; font-weight: 500; }
+
+.rich-text-editor {
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.rich-text-toolbar {
+  display: flex;
+  gap: 3px;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 4px;
+}
+
+.rich-text-toolbar button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #475569;
+}
+
+.rich-text-toolbar button[aria-pressed="true"] { border-color: #94a3b8; background: #e2e8f0; color: #0f172a; }
+.rich-text-input { min-height: 72px; max-height: 42vh; overflow-y: auto; padding: 9px 10px; outline: none; font-size: 12px; line-height: 1.5; }
+.rich-text-input p { margin: 0 0 7px; }
+.rich-text-input p:last-child { margin-bottom: 0; }
+.rich-text-input ul { margin: 5px 0; padding-left: 20px; }
+
+.node-editor { max-height: min(720px, calc(100vh - 190px)); overflow-y: auto; }
 
 .research-node-content .react-flow__handle {
   width: 8px;
@@ -72,6 +121,22 @@
 .map-node-root .research-node-content .react-flow__handle {
   background: #0f172a;
 }
+
+.node-color-white { background:#fff!important; color:#1e293b!important; border-color:#94a3b8!important; }
+.node-color-gray { background:#e2e8f0!important; color:#1e293b!important; border-color:#94a3b8!important; }
+.node-color-slate { background:#64748b!important; color:#fff!important; border-color:#475569!important; }
+.node-color-charcoal { background:#334155!important; color:#fff!important; border-color:#1e293b!important; }
+.node-color-muted-blue { background:#dbeafe!important; color:#1e3a5f!important; border-color:#93c5fd!important; }
+.node-color-muted-green { background:#dcfce7!important; color:#14532d!important; border-color:#86efac!important; }
+.node-color-muted-amber { background:#fef3c7!important; color:#78350f!important; border-color:#fcd34d!important; }
+.node-color-muted-rose { background:#ffe4e6!important; color:#881337!important; border-color:#fda4af!important; }
+.node-color-picker { margin:0; border:1px solid #cbd5e1; border-radius:7px; padding:9px; }
+.node-color-picker legend { padding:0 4px; color:#334155; font-size:12px; font-weight:700; }
+.node-color-picker>div { display:grid; grid-template-columns:repeat(5,28px); gap:7px; }
+.node-color-swatch { width:28px; height:28px; border:2px solid #cbd5e1; border-radius:6px; padding:0; }
+.node-color-swatch[aria-pressed="true"] { border-color:#0f172a; box-shadow:0 0 0 2px #fff,0 0 0 4px #64748b; }
+.node-color-swatch:focus-visible { outline:3px solid #60a5fa; outline-offset:2px; }
+.reset-node-color { margin-top:10px; border:0; background:transparent; padding:0; color:#475569; font-size:11px; text-decoration:underline; }
 
 .mindmap-options-label {
   color: #94a3b8;
@@ -85,6 +150,11 @@
   border-color: #94a3b8 !important;
   font-weight: 650;
 }
+
+.png-export-button { white-space: nowrap; }
+.png-export-status { border-top: 1px solid #e2e8f0; padding: 6px 14px; color: #64748b; font-size: 11px; }
+.png-export-status.downloaded { color: #3f6212; }
+.png-export-status.failed { color: #991b1b; }
 
 .import-map-button span {
   white-space: nowrap;

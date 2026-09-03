@@ -11,9 +11,9 @@ export const articleInclude = {
 };
 
 function scalar(input: ArticleInput) {
-  const { fieldIds, authors, keywords, customFields, publicationDate, externalUrl, ...rest } = input;
+  const { fieldIds, authors, keywords, customFields, publicationDate, externalUrl, summary, ...rest } = input;
   void fieldIds; void authors; void keywords; void customFields;
-  return { ...rest, publicationDate: publicationDate ? new Date(publicationDate) : null, externalUrl: externalUrl || null, doi: rest.doi || null, recordType: rest.recordType || null };
+  return { ...rest, personalSummary: summary?.trim()||null, publicationDate: publicationDate ? new Date(publicationDate) : null, externalUrl: externalUrl || null, doi: rest.doi || null, recordType: rest.recordType || null };
 }
 
 async function resolveAuthor(tx: Prisma.TransactionClient, entry: ArticleInput['authors'][number]) {

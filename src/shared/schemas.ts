@@ -18,12 +18,14 @@ export const customFieldInput = z.object({
 export const articleInput = z.object({
   title: z.string().trim().min(1, 'Title is required.').max(500),
   publicationDate: z.string().datetime().nullable().optional(),
+  publicationYear: z.number().int().min(1000).max(9999).nullable().optional(),
   publicationDateText: z.string().trim().max(100).nullable().optional(),
   recordType: z.string().trim().max(300).nullable().optional(),
   doi: z.string().trim().max(200).nullable().optional(),
   externalUrl: z.string().url('Enter a valid URL.').nullable().or(z.literal('')).optional(),
   localPdfPath: z.string().trim().max(500).nullable().optional(),
   abstract: z.string().trim().max(50000).nullable().optional(),
+  summary: z.string().trim().max(50000).nullable().optional(),
   readingStatus: z.enum(readingStatuses).default('UNREAD'),
   priority: z.number().int().min(0).max(5).default(0),
   generalNotes: z.string().trim().max(50000).nullable().optional(),
@@ -43,13 +45,15 @@ export const commentInput = z.object({
   nodeId: idSchema.nullable().optional(),
 });
 export const nodeTypes = ['MAIN_TOPIC', 'KEY_IDEA', 'METHOD', 'FINDING', 'CONCLUSION', 'LIMITATION', 'QUESTION'] as const;
+export const nodeColorTokens = ['default','white','gray','slate','charcoal','muted-blue','muted-green','muted-amber','muted-rose'] as const;
 export const nodeInput = z.object({
   id: idSchema,
-  nodeType: z.enum(nodeTypes),
-  title: z.string().trim().min(1).max(300),
-  content: z.string().trim().max(10000).nullable().optional(),
+  nodeType: z.string().trim().max(120).nullable().optional().transform(value=>value||null),
+  title: z.string().trim().max(300).nullable().optional().transform(value=>value||null),
+  content: z.string().trim().max(50000).nullable().optional().transform(value=>value||null),
   positionX: z.number().finite(), positionY: z.number().finite(),
   styleVariant: z.enum(['ROOT', 'STANDARD']).default('STANDARD'),
+  colorToken: z.enum(nodeColorTokens).default('default'),
   width: z.number().positive().nullable().optional(), height: z.number().positive().nullable().optional(),
 });
 export const edgeInput = z.object({
