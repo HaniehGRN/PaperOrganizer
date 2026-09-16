@@ -8,3 +8,10 @@ dist/
 coverage/
 *.tsbuildinfo
 .DS_Store
+.venv-native/
+python_app/.ruff_cache/
+python_app/**/__pycache__/
+python_app/build/
+python_app/dist/
+release/
+*.spec.bak

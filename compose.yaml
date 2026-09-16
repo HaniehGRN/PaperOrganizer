@@ -1,0 +1,18 @@
+services:
+  paper-organizer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: paper-organizer
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: file:/app/data/paper-organizer.db
+    volumes:
+      - paper-organizer-data:/app/data
+
+volumes:
+  paper-organizer-data:

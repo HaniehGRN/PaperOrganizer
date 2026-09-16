@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest==8.4.2
+pytest-qt==4.5.0
+PyInstaller==6.15.0
+ruff==0.13.0
+mypy==1.18.1
+types-bleach==6.2.0.20250809

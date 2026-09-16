@@ -122,14 +122,14 @@
   background: #0f172a;
 }
 
-.node-color-white { background:#fff!important; color:#1e293b!important; border-color:#94a3b8!important; }
-.node-color-gray { background:#e2e8f0!important; color:#1e293b!important; border-color:#94a3b8!important; }
-.node-color-slate { background:#64748b!important; color:#fff!important; border-color:#475569!important; }
-.node-color-charcoal { background:#334155!important; color:#fff!important; border-color:#1e293b!important; }
-.node-color-muted-blue { background:#dbeafe!important; color:#1e3a5f!important; border-color:#93c5fd!important; }
-.node-color-muted-green { background:#dcfce7!important; color:#14532d!important; border-color:#86efac!important; }
-.node-color-muted-amber { background:#fef3c7!important; color:#78350f!important; border-color:#fcd34d!important; }
-.node-color-muted-rose { background:#ffe4e6!important; color:#881337!important; border-color:#fda4af!important; }
+.react-flow__node.node-color-white { background:#fff!important; color:#1e293b!important; border-color:#94a3b8!important; }
+.react-flow__node.node-color-gray { background:#e2e8f0!important; color:#1e293b!important; border-color:#94a3b8!important; }
+.react-flow__node.node-color-slate { background:#64748b!important; color:#fff!important; border-color:#475569!important; }
+.react-flow__node.node-color-charcoal { background:#334155!important; color:#fff!important; border-color:#1e293b!important; }
+.react-flow__node.node-color-muted-blue { background:#dbeafe!important; color:#1e3a5f!important; border-color:#93c5fd!important; }
+.react-flow__node.node-color-muted-green { background:#dcfce7!important; color:#14532d!important; border-color:#86efac!important; }
+.react-flow__node.node-color-muted-amber { background:#fef3c7!important; color:#78350f!important; border-color:#fcd34d!important; }
+.react-flow__node.node-color-muted-rose { background:#ffe4e6!important; color:#881337!important; border-color:#fda4af!important; }
 .node-color-picker { margin:0; border:1px solid #cbd5e1; border-radius:7px; padding:9px; }
 .node-color-picker legend { padding:0 4px; color:#334155; font-size:12px; font-weight:700; }
 .node-color-picker>div { display:grid; grid-template-columns:repeat(5,28px); gap:7px; }

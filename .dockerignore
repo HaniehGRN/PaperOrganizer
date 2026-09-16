@@ -1,0 +1,15 @@
+node_modules
+dist
+.git
+.github
+.env
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+coverage
+.venv-native
+python_app/build
+python_app/dist
+release
+.DS_Store
