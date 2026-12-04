@@ -6,11 +6,15 @@ Paper Organizer is a production-oriented, local-first research library for manag
 
 The desktop edition opens the current Paper Organizer workspace in its own window. It includes the web interface, local server, SQLite and PDF text extraction. Users can run the packaged app without installing Docker, Node.js or Poppler.
 
-| Platform | File | Install |
+Download from the [latest desktop release](https://github.com/HaniehGRN/PaperOrganizer/releases/latest).
+
+| Platform | Download | Install |
 | --- | --- | --- |
-| Windows x64 | `.exe` | Run the installer and open Paper Organizer from Start. |
-| macOS Apple Silicon or Intel | `.dmg` | Open the image and drag Paper Organizer into Applications. Choose the file for your Mac’s processor. |
-| Linux x64 or ARM64 | `.AppImage` or `.deb` | Make the AppImage executable and launch it, or install the Debian package on a compatible distribution. |
+| Windows x64 | [.exe](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Windows-x64.exe) | Run the installer and open Paper Organizer from Start. |
+| macOS Apple Silicon | [.dmg](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-macOS-arm64.dmg) | Open the image and drag Paper Organizer into Applications. |
+| macOS Intel | [.dmg](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-macOS-x64.dmg) | Open the image and drag Paper Organizer into Applications. |
+| Linux x64 | [AppImage](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Linux-x64.AppImage) · [.deb](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Linux-x64.deb) | Make the AppImage executable or install the Debian package. |
+| Linux ARM64 | [AppImage](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Linux-arm64.AppImage) · [.deb](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Linux-arm64.deb) | Make the AppImage executable or install the Debian package. |
 
 The app keeps the database, including attached PDFs, in the Paper Organizer folder inside your operating system’s user application data directory. It applies database migrations on startup. To move records from a web installation, use **Backup & Restore**. JSON backups exclude PDF attachments.
 
@@ -21,7 +25,7 @@ npm ci
 npm run desktop:package
 ```
 
-Installers are written to `release/desktop/`. Use **Actions → Desktop installers → Run workflow** on GitHub to build all supported targets. The workflow tests the app on each platform and puts the installers in the run’s artifacts. For public distribution, set the signing secrets referenced in the workflow. macOS notarization uses the configured Apple account and Developer ID signing credentials.
+Installers are written to `release/desktop/`. Use **Actions → Desktop installers → Run workflow** on GitHub to build all supported targets. The workflow tests the app on each platform and puts the installers in the run’s artifacts. Push a version tag matching `package.json` (such as `v1.1.2`) to publish the installers to Releases after all platform builds pass. For signed distribution, set the signing secrets referenced in the workflow. macOS notarization uses the configured Apple account and Developer ID signing credentials.
 
 Open **Menu → Zotero → Connect with an API key** in the desktop app. The app verifies the key, finds your Zotero account, and starts the first sync. Advanced settings for automatic OAuth authorization can be placed in `zotero.env` next to `library.db`, with the registered loopback callback `http://127.0.0.1:3001/api/zotero/callback`.
 

@@ -53,3 +53,40 @@ jobs:
             release/desktop/*.dmg
             release/desktop/*.exe
           if-no-files-found: error
+
+  release:
+    name: Publish desktop installers
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Paper-Organizer-*
+          path: installers
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          test "$GITHUB_REF_NAME" = "v$version"
+          mkdir release-assets
+          shopt -s nullglob
+          for target in Linux-x64 Linux-arm64 Windows-x64 macOS-arm64 macOS-x64; do
+            case "$target" in
+              Linux-*) extensions=(AppImage deb) ;;
+              Windows-*) extensions=(exe) ;;
+              macOS-*) extensions=(dmg) ;;
+            esac
+            for extension in "${extensions[@]}"; do
+              files=(installers/Paper-Organizer-"$target"/*."$extension")
+              test "${#files[@]}" -eq 1
+              cp -- "${files[0]}" "release-assets/Paper-Organizer-$target.$extension"
+            done
+          done
+          gh release create "$GITHUB_REF_NAME" release-assets/* --verify-tag --generate-notes --latest
