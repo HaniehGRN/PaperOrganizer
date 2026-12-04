@@ -47,7 +47,20 @@ jobs:
       - if: runner.os != 'Linux'
         run: npx --no-install electron . --desktop-smoke
       - name: Build native installer
-        run: npx --no-install electron-builder --publish never
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Missing GitHub secrets arrive as empty strings. Omit them before signing.
+          if [[ -z "${CSC_LINK:-}" ]]; then
+            unset CSC_LINK CSC_KEY_PASSWORD
+            export CSC_IDENTITY_AUTO_DISCOVERY=false
+          fi
+          for variable in APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do
+            if [[ -z "${!variable:-}" ]]; then
+              unset "$variable"
+            fi
+          done
+          npx --no-install electron-builder --publish never
         env:
           CSC_LINK: ${{ runner.os == 'macOS' && secrets.MAC_CSC_LINK || runner.os == 'Windows' && secrets.WIN_CSC_LINK || '' }}
           CSC_KEY_PASSWORD: ${{ runner.os == 'macOS' && secrets.MAC_CSC_KEY_PASSWORD || runner.os == 'Windows' && secrets.WIN_CSC_KEY_PASSWORD || '' }}
