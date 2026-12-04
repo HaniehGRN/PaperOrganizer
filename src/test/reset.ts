@@ -1,12 +1,11 @@
 import { prisma } from '../server/db.js';
 
 export async function resetDatabase() {
-  await prisma.$executeRawUnsafe('PRAGMA foreign_keys = OFF');
-  try {
+  await prisma.$transaction(async tx => {
     for (const table of ['LibraryMindMapField','LibraryMindMapZoteroCollection','LibraryMindMap','ArticlePdf','ZoteroLibrary','ZoteroConnection','Comment','MindMapEdge','MindMapNode','ArticleCustomField','ArticleKeyword','ArticleAuthor','ArticleField','Article','Keyword','Author','ResearchField']) {
-      await prisma.$executeRawUnsafe(`DELETE FROM "${table}"`);
+      // Research fields restrict deletion while a child still references its parent.
+      if (table === 'ResearchField') await tx.researchField.updateMany({ data: { parentId: null } });
+      await tx.$executeRawUnsafe(`DELETE FROM "${table}"`);
     }
-  } finally {
-    await prisma.$executeRawUnsafe('PRAGMA foreign_keys = ON');
-  }
+  });
 }
