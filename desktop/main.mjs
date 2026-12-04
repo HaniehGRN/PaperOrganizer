@@ -8,7 +8,9 @@ import { loadZoteroSettings } from './zotero-settings.mjs';
 
 const smoke = process.argv.includes('--desktop-smoke');
 app.setName('Paper Organizer');
-const smokePath = smoke ? mkdtempSync(join(tmpdir(), 'paper-organizer-smoke-')) : null;
+const ciSmokePath = smoke ? process.env.PAPER_ORGANIZER_SMOKE_PROFILE : undefined;
+const smokePath = smoke ? ciSmokePath || mkdtempSync(join(tmpdir(), 'paper-organizer-smoke-')) : null;
+if (smoke && process.platform === 'linux') app.disableHardwareAcceleration();
 if (smokePath) app.setPath('userData', smokePath);
 
 let server;
@@ -37,7 +39,7 @@ async function start() {
 
 async function stop() {
   await server?.close().catch(console.error);
-  if (smokePath) rmSync(smokePath, { recursive: true, force: true });
+  if (smokePath && !ciSmokePath) rmSync(smokePath, { recursive: true, force: true });
 }
 
 if (!smoke && !app.requestSingleInstanceLock()) {

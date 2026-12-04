@@ -42,8 +42,15 @@ jobs:
         run: npm run desktop:build
       - run: npm test
       - run: npm run desktop:smoke
-      - if: runner.os == 'Linux'
-        run: xvfb-run -a ./node_modules/.bin/electron . --desktop-smoke
+      - name: Run Linux desktop UI smoke test
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Let Chromium finish shutting down before removing its profile.
+          export PAPER_ORGANIZER_SMOKE_PROFILE="$(mktemp -d)"
+          trap 'rm -rf -- "$PAPER_ORGANIZER_SMOKE_PROFILE"' EXIT
+          xvfb-run -a ./node_modules/.bin/electron . --desktop-smoke
       - if: runner.os != 'Linux'
         run: npx --no-install electron . --desktop-smoke
       - name: Build native installer
