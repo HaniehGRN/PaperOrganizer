@@ -6,11 +6,13 @@ import type { LayoutLine } from './paperMetadata.js';
 
 const require = createRequire(import.meta.url);
 const assets = dirname(require.resolve('pdfjs-dist/package.json'));
+// PDF.js requires a trailing forward slash, including on Windows.
+const assetPath = (folder: string) => join(assets, folder).split(sep).join('/') + '/';
 const document = getDocument({
   data: workerData as Uint8Array,
-  cMapUrl: join(assets, 'cmaps') + sep,
+  cMapUrl: assetPath('cmaps'),
   cMapPacked: true,
-  standardFontDataUrl: join(assets, 'standard_fonts') + sep,
+  standardFontDataUrl: assetPath('standard_fonts'),
   useSystemFonts: false,
   useWasm: false,
 });

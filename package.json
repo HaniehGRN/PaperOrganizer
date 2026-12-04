@@ -1,7 +1,7 @@
 {
   "name": "paper-organizer",
   "private": true,
-  "version": "1.1.5",
+  "version": "1.1.6",
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n api,web -c gray,blue \"tsx watch src/server/index.ts\" \"vite\"",
