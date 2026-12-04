@@ -1,0 +1,6 @@
+CREATE TABLE "ArticlePdf" (
+  "articleId" TEXT NOT NULL PRIMARY KEY,
+  "name" TEXT NOT NULL,
+  "content" BLOB NOT NULL,
+  FOREIGN KEY ("articleId") REFERENCES "Article" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);

@@ -9,7 +9,6 @@
     "doi": "10.0000/example",
     "url": "https://example.com/paper",
     "abstract": "The paper abstract.",
-    "summary": "A personal summary.",
     "keywords": ["Machine Learning", "Knowledge Graphs"],
     "categories": ["Artificial Intelligence", "Knowledge Management"],
     "readingStatus": "Reading",

@@ -1,0 +1,4 @@
+CREATE TABLE "LibraryMindMap" (
+  "id" INTEGER NOT NULL PRIMARY KEY,
+  "graph" TEXT NOT NULL
+);

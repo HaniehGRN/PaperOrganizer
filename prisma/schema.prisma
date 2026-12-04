@@ -18,12 +18,20 @@ model ResearchField {
   parent ResearchField? @relation("FieldTree", fields: [parentId], references: [id], onDelete: Restrict)
   children ResearchField[] @relation("FieldTree")
   articles ArticleField[]
+  libraryMindMaps LibraryMindMapField[]
   @@unique([parentId, name])
   @@index([parentId, displayOrder])
   @@index([name])
 }
 
 model Article {
+  source String @default("LOCAL")
+  zoteroBaseline String?
+  manualSections String @default("[]")
+  zoteroUserId String?
+  zoteroKey String?
+  @@unique([zoteroUserId, zoteroKey])
+  @@index([doi])
   id String @id @default(cuid())
   title String
   shortTitle String?
@@ -32,7 +40,7 @@ model Article {
   publicationYear Int?
   venue String?
   recordType String?
-  doi String? @unique
+  doi String?
   externalUrl String?
   localPdfPath String?
   abstract String?
@@ -54,6 +62,7 @@ model Article {
   edges MindMapEdge[]
   comments Comment[]
   customFields ArticleCustomField[]
+  pdf ArticlePdf?
   @@index([title])
   @@index([publicationYear])
   @@index([readingStatus])
@@ -170,4 +179,56 @@ model Comment {
   @@index([articleId, createdAt])
   @@index([parentId])
   @@index([nodeId])
+}
+
+model ZoteroLibrary {
+  userId String @id
+  papers String
+  collections String @default("[]")
+  syncedAt DateTime
+}
+
+model ZoteroConnection {
+  id Int @id
+  userId String
+  key String
+}
+
+model ZoteroOAuthClient {
+  id Int @id
+  clientKey String
+  clientSecret String
+}
+
+model ArticlePdf {
+  analysis String?
+  articleId String @id
+  name String
+  content Bytes
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+}
+
+model LibraryMindMap {
+  id Int @id @default(autoincrement())
+  title String
+  graph String
+  fields LibraryMindMapField[]
+  zoteroCollections LibraryMindMapZoteroCollection[]
+}
+
+model LibraryMindMapField {
+  mapId Int
+  fieldId String
+  map LibraryMindMap @relation(fields: [mapId], references: [id], onDelete: Cascade)
+  field ResearchField @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  @@id([mapId, fieldId])
+  @@index([fieldId])
+}
+
+model LibraryMindMapZoteroCollection {
+  mapId Int
+  userId String
+  key String
+  map LibraryMindMap @relation(fields: [mapId], references: [id], onDelete: Cascade)
+  @@id([mapId, userId, key])
 }

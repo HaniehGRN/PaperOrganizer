@@ -1,0 +1,35 @@
+appId: org.paperorganizer.desktop
+productName: Paper Organizer
+artifactName: Paper-Organizer-${version}-${os}-${arch}.${ext}
+directories:
+  output: release/desktop
+  buildResources: desktop
+asar: false
+npmRebuild: false
+files:
+  - desktop/main.mjs
+  - desktop/runtime.mjs
+  - desktop/migrations.mjs
+  - desktop/windows.mjs
+  - desktop/zotero-settings.mjs
+  - dist/client/**/*
+  - dist/server/**/*
+  - prisma/migrations/**/*
+  - package.json
+extraResources:
+  - from: node_modules/.prisma/client
+    to: app/node_modules/.prisma/client
+win:
+  target: nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+mac:
+  category: public.app-category.productivity
+  target: dmg
+linux:
+  category: Office
+  maintainer: Paper Organizer contributors
+  target:
+    - AppImage
+    - deb

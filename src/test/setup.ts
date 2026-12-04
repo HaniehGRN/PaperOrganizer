@@ -1,12 +1,29 @@
 import 'dotenv/config';
 import '@testing-library/jest-dom/vitest';
-import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { PrismaClient } from '@prisma/client';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
-process.env.DATABASE_URL='file:./test.db';
-const testDatabase=path.resolve(process.cwd(),'prisma/test.db');
-if(!existsSync(testDatabase)){
- const migrations=['20260830080000_init','20260830170000_article_sections_custom_fields','20260831090000_publication_date_text','20260903090000_optional_mind_map_node_fields','20260903160000_mind_map_node_colors'].map(name=>readFileSync(path.resolve(process.cwd(),`prisma/migrations/${name}/migration.sql`),'utf8')).join('\n');
- execFileSync('sqlite3',[testDatabase],{input:migrations,stdio:['pipe','ignore','inherit']});
-}
+process.env.DATABASE_URL = 'file:./test.db';
+const testDatabase = path.resolve(process.cwd(), 'prisma/test.db');
+const existing = existsSync(testDatabase);
+const migrationRoot = path.resolve(process.cwd(), 'prisma/migrations');
+const migrations = readdirSync(migrationRoot).filter(name => /^\d/.test(name)).sort();
+const migrationClient = new PrismaClient();
+try {
+ const rows = await migrationClient.$queryRawUnsafe<Array<{user_version: bigint | number}>>('PRAGMA user_version');
+ // Legacy test databases predate version tracking and already contain the first five migrations.
+ const version = Number(rows[0]?.user_version ?? 0) || (existing ? 5 : 0);
+ if (version < migrations.length) {
+  await migrationClient.$transaction(async tx => {
+   for (const name of migrations.slice(version)) {
+    const sql = readFileSync(path.join(migrationRoot, name, 'migration.sql'), 'utf8');
+    for (const statement of sql.split(';').map(value => value.trim()).filter(Boolean)) {
+     if (/^PRAGMA/i.test(statement)) await tx.$queryRawUnsafe(statement);
+     else await tx.$executeRawUnsafe(statement);
+    }
+   }
+   await tx.$queryRawUnsafe(`PRAGMA user_version=${migrations.length}`);
+  });
+ }
+} finally { await migrationClient.$disconnect(); }
