@@ -12,16 +12,16 @@ jobs:
   package:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: Linux-x64, runner: ubuntu-22.04 }
-          - { name: Linux-arm64, runner: ubuntu-22.04-arm }
-          - { name: Windows-x64, runner: windows-2022 }
-          - { name: macOS-arm64, runner: macos-15 }
-          - { name: macOS-x64, runner: macos-15-intel }
+          - { name: Linux-x64, runner: ubuntu-22.04, arch: x64 }
+          - { name: Linux-arm64, runner: ubuntu-22.04-arm, arch: arm64 }
+          - { name: Windows-x64, runner: windows-2022, arch: x64 }
+          - { name: macOS-arm64, runner: macos-15, arch: arm64, mac_arch: arm64 }
+          - { name: macOS-x64, runner: macos-15-intel, arch: x64, mac_arch: x86_64 }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -53,27 +53,31 @@ jobs:
           xvfb-run -a ./node_modules/.bin/electron . --desktop-smoke
       - if: runner.os != 'Linux'
         run: npx --no-install electron . --desktop-smoke
-      - name: Build native installer
+      - name: Build macOS DMG with an ad-hoc signed app
+        if: runner.os == 'macOS'
         shell: bash
         run: |
           set -euo pipefail
-          # Missing GitHub secrets arrive as empty strings. Omit them before signing.
+          test "$(uname -m)" = "${{ matrix.mac_arch }}"
+          test "$(node -p 'process.arch')" = "${{ matrix.arch }}"
+          npx --no-install electron-builder --publish never --mac dmg --${{ matrix.arch }}
+      - name: Build native installer
+        if: runner.os != 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
           if [[ -z "${CSC_LINK:-}" ]]; then
             unset CSC_LINK CSC_KEY_PASSWORD
             export CSC_IDENTITY_AUTO_DISCOVERY=false
           fi
-          for variable in APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; do
-            if [[ -z "${!variable:-}" ]]; then
-              unset "$variable"
-            fi
-          done
-          npx --no-install electron-builder --publish never
+          npx --no-install electron-builder --publish never --${{ matrix.arch }}
         env:
-          CSC_LINK: ${{ runner.os == 'macOS' && secrets.MAC_CSC_LINK || runner.os == 'Windows' && secrets.WIN_CSC_LINK || '' }}
-          CSC_KEY_PASSWORD: ${{ runner.os == 'macOS' && secrets.MAC_CSC_KEY_PASSWORD || runner.os == 'Windows' && secrets.WIN_CSC_KEY_PASSWORD || '' }}
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          CSC_LINK: ${{ runner.os == 'Windows' && secrets.WIN_CSC_LINK || '' }}
+          CSC_KEY_PASSWORD: ${{ runner.os == 'Windows' && secrets.WIN_CSC_KEY_PASSWORD || '' }}
+      - name: Verify DMG, ad-hoc signature and packaged app startup
+        if: runner.os == 'macOS'
+        shell: bash
+        run: bash desktop/verify-mac.sh "${{ matrix.mac_arch }}" release/desktop/*.dmg
       - uses: actions/upload-artifact@v4
         with:
           name: Paper-Organizer-${{ matrix.name }}
@@ -119,4 +123,6 @@ jobs:
               cp -- "${files[0]}" "release-assets/Paper-Organizer-$target.$extension"
             done
           done
-          gh release create "$GITHUB_REF_NAME" release-assets/* --verify-tag --generate-notes --latest
+          (cd release-assets && sha256sum *.dmg > SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" release-assets/* --verify-tag --generate-notes --latest \
+            --notes "Mac users • The apps are ad-hoc signed without Apple notarization. Read the [Mac installation guide]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/README.md#mac) before opening."

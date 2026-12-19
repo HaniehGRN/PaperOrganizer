@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'prisma/migrations', 'release'] },
+  { ignores: ['dist', 'node_modules', 'prisma/migrations', 'release', '.venv-native'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { files: ['desktop/**/*.mjs'], languageOptions: { globals: globals.node } },

@@ -27,6 +27,13 @@ nsis:
 mac:
   category: public.app-category.productivity
   target: dmg
+  identity: "-"
+  forceCodeSigning: true
+  hardenedRuntime: true
+  notarize: false
+dmg:
+  sign: false
+  writeUpdateInfo: false
 linux:
   category: Office
   maintainer: Paper Organizer contributors
