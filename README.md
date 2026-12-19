@@ -12,13 +12,23 @@ Keep your research papers, PDFs and notes together on your computer. You can wor
 
 ## Quick start
 
+### Download Paper Organizer
+
+Choose your operating system first. Each link downloads the latest installer directly.
+
+**On a Mac?** Open **Apple menu → About This Mac**. If **Chip** says Apple M1, M1 Pro, M2 or any newer M-series chip, choose **Mac – Apple Silicon**. If **Processor** says Intel, choose **Mac – Intel**.
+
+| Computer | Processor | Direct download |
+| --- | --- | --- |
+| **Mac (macOS)** | Apple Silicon (M-series) | [Mac – Apple Silicon (.dmg)](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-macOS-arm64.dmg) |
+| **Mac (macOS)** | Intel | [Mac – Intel (.dmg)](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-macOS-x64.dmg) |
+| **Windows** | Intel or AMD (64-bit) | [Windows – 64-bit (.exe)](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Windows-x64.exe) |
+| **Linux** | Intel or AMD (64-bit) | [Ubuntu / Debian – x64 (.deb)](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Linux-x64.deb) · [Linux – x64 (.AppImage)](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Linux-x64.AppImage) |
+| **Linux** | ARM64 | [Ubuntu / Debian – ARM64 (.deb)](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Linux-arm64.deb) · [Linux – ARM64 (.AppImage)](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Linux-arm64.AppImage) |
+
 ### Mac
 
-1. Open **Apple menu → About This Mac** and look for **Chip** or **Processor**.
-2. Open [Paper Organizer releases](https://github.com/HaniehGRN/PaperOrganizer/releases) and choose **v1.1.9 or later**. Skip the Mac files in v1.1.8. Under **Assets**, download one file.
-   - **Apple Silicon** (M1, M1 Pro, M2 or newer) → `Paper-Organizer-macOS-arm64.dmg`
-   - **Intel** → `Paper-Organizer-macOS-x64.dmg`
-3. Open the downloaded file, drag **Paper Organizer** into **Applications**, then open it from **Applications**.
+Open the `.dmg` file, drag **Paper Organizer** into **Applications**, then open it from **Applications**.
 
 On first launch, macOS may show a warning because Apple hasn’t verified this app or its developer. If macOS says it can’t verify the developer or check the app for malware, continue only if you trust the download. Go to **System Settings → Privacy & Security → Open Anyway**, then confirm **Open**. This option may be unavailable on managed Macs.
 
@@ -26,11 +36,9 @@ If macOS says **“damaged”** or **“will damage your computer”**, stop and
 
 ### Windows and Linux
 
-| Computer | Download | How to install |
-| --- | --- | --- |
-| Windows · 64-bit | [Windows installer](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Windows-x64.exe) | Open the file, follow the prompts and launch Paper Organizer from Start. |
-| Linux · Intel or AMD | [Debian / Ubuntu](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Linux-x64.deb) · [AppImage](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Linux-x64.AppImage) | Open the Debian package and select Install. For AppImage, allow execution in file properties, then double-click. |
-| Linux · ARM64 | [Debian / Ubuntu](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Linux-arm64.deb) · [AppImage](https://github.com/HaniehGRN/PaperOrganizer/releases/latest/download/Paper-Organizer-Linux-arm64.AppImage) | Follow the same Linux steps above. |
+- **Windows** — Open the `.exe` file, follow the prompts and launch Paper Organizer from **Start**.
+- **Ubuntu or Debian** — Open the `.deb` file and select **Install**.
+- **Linux AppImage** — Open the file’s **Properties**, allow it to run as a program, then double-click it.
 
 ### Add your first paper
 
