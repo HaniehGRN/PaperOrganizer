@@ -1,5 +1,7 @@
 # Paper Organizer
 
+![Paper Organizer’s All Papers view showing collections, a mind map and reading progress for four sample papers](docs/screenshots/all-papers.png)
+
 Paper Organizer is a desktop app for keeping track of what you read. Save a paper with its PDF, jot down what you learned and compare it with other studies when you’re ready to write. Your library stays on your computer and works offline without an account.
 
 [Download for Mac, Windows or Linux](#download-paper-organizer) · [Take a visual tour](#visual-tour) · [Back up your library](#back-up-your-library)
