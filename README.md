@@ -1,6 +1,8 @@
 # Paper Organizer
 
-Keep your research papers, PDFs and notes together on your computer. You can work offline without an account.
+Paper Organizer is a desktop app for keeping track of what you read. Save a paper with its PDF, jot down what you learned and compare it with other studies when you’re ready to write. Your library stays on your computer and works offline without an account.
+
+[Download for Mac, Windows or Linux](#download-paper-organizer) · [Take a visual tour](#visual-tour) · [Back up your library](#back-up-your-library)
 
 ## What you can do
 
@@ -42,11 +44,63 @@ If macOS says **“damaged”** or **“will damage your computer”**, stop and
 
 ### Add your first paper
 
-1. Open **All Papers** and choose **Add paper**.
-2. Select a PDF or type the title and authors. Check the details and choose **Save paper**.
-3. Open the paper to add notes or mark it as **Read**.
+1. In **All Papers**, choose **Add paper**. Drop in a PDF up to 7 MB or enter the details by hand. A title is enough to get started.
+2. Check the suggested title, authors and sections against the original. If the PDF is a scan, you may need to fill these in yourself.
+3. Choose a **Reading status** and select any folders under **Collections**. Click **Save paper**. You can change these later with **Edit paper**.
 
-**Back up your work** in **Menu → Backup & Restore**. The backup includes records, notes and mind maps. Keep separate copies of your PDFs because the backup file leaves them out.
+## Visual tour
+
+Imagine you’re reviewing studies on how people remember what they read. The screenshots below follow one fictional library from the first collection to a comparison table.
+
+### Organize a reading list
+
+In **All Papers**, click the folder icon beside **Local collections** to create a topic. Open the collection and use **… → New subcollection** for narrower questions. Here, *Learning & Memory* contains two subcollections, a mind map and five papers.
+
+Use **Filters** to find unread papers or narrow the list by author, keyword, date or priority. The folder icon beside a paper lets you file it in several collections.
+
+![Learning and Memory collection with two subfolders, one mind map and papers marked Reading, Read and Unread](docs/screenshots/library.png)
+
+### Take notes on a paper
+
+Open a title and choose **Full page** for more room. Use **Add section** or **Edit** to record what the authors tested, what they found and where the evidence falls short. In this example, **Scope** explains how two groups divided up the same hour of study time.
+
+![A paper about spacing study sessions, with its authors, keywords, abstract and study design](docs/screenshots/notes.png)
+
+### Connect ideas across papers
+
+In a collection, choose **… → New mind map**. Use **Add note** for a question and **Add paper** to bring studies onto the canvas. Drag from the bottom dot of one card to the top dot of another to connect them. Here, three papers lead to three study habits worth trying.
+
+![Mind map linking a question about learning to three papers and a color-matched study plan for each](docs/screenshots/map.png)
+
+For a map about one paper, open the paper and choose **Add mind map**. You can link a comment to an individual idea. The map’s **…** menu lets you import or export an editable JSON file or **Download as PNG** for a slide.
+
+### Find a detail you remember
+
+If you remember a phrase but forget the title, open **Search**. A search for *recall* brings back two papers, a keyword and a question saved in a comment. Open a result to return to the paper.
+
+![Search results for recall grouped by papers, keywords and comments](docs/screenshots/search.png)
+
+### Revisit recent additions
+
+Use **Recently added** when you remember *when* you saved a paper. Pick a date in the timeline to jump to that day’s papers, then click a title to continue reading.
+
+![Recently added papers grouped by date with a timeline and daily paper counts](docs/screenshots/recent.png)
+
+### Compare studies and export a table
+
+Open **Reports** and select the papers you want to compare. In **Columns**, choose **Title**, **Authors**, **Key claims** and **Limitations**. Check the preview for gaps in your notes, then click **Download CSV** to open the table in a spreadsheet.
+
+![Report preview comparing the claims and limitations of three selected studies](docs/screenshots/reports.png)
+
+## Bring in a Zotero library
+
+If you already use Zotero, open **Menu → Zotero**. Choose **Create key in Zotero** and give the key read access to your personal library. Paste it into **Zotero API key** and select **Connect and sync**. Keep the key private. Use **Sync Zotero** when you want to bring in changes from Zotero.
+
+## Back up your library
+
+Open **Menu → Backup & Restore → Export all data** to save a JSON file with your paper records, collections, notes, comments and mind maps. **Keep a separate copy of your PDFs.** The backup leaves out attachments.
+
+To restore, choose a JSON backup and check the record counts before selecting **Replace current data**. Restoring replaces the current local papers and removes their attached PDFs.
 
 <details>
 <summary>Other installation options</summary>
