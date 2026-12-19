@@ -32,14 +32,20 @@ jobs:
       - name: Install Poppler (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
-      - name: Install Poppler (macOS)
-        if: runner.os == 'macOS'
+      - name: Install Poppler (Apple Silicon)
+        if: matrix.name == 'macOS-arm64'
         run: brew install poppler
       - name: Install Poppler (Windows)
         if: runner.os == 'Windows'
         run: choco install poppler --yes --no-progress
       - name: Generate Prisma Client and build desktop app
         run: npm run desktop:build
+      - name: Test with the bundled PDF reader on Intel Macs
+        if: matrix.name == 'macOS-x64'
+        run: |
+          # Vitest loads the TypeScript source, but Node workers need the compiled JS next to it.
+          cp dist/server/server/services/paperPdfDesktop.js src/server/services/paperPdfDesktop.js
+          echo "PAPER_ORGANIZER_PDF_BACKEND=pdfjs" >> "$GITHUB_ENV"
       - run: npm test
       - run: npm run desktop:smoke
       - name: Run Linux desktop UI smoke test
